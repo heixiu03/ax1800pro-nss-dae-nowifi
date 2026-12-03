@@ -265,6 +265,10 @@ if package_enabled luci-app-wol; then
 fi
 
 # Themes and standalone applications. A config application pulls in its theme as a dependency.
+if package_enabled luci-app-mini-diskmanager; then
+  git_sparse_clone main https://github.com/4IceG/luci-app-mini-diskmanager luci-app-mini-diskmanager
+fi
+
 if package_enabled luci-theme-argon luci-app-argon-config; then
   rm -rf feeds/luci/themes/luci-theme-argon
   clone_repository https://github.com/jerrykuku/luci-theme-argon master feeds/luci/themes/luci-theme-argon
