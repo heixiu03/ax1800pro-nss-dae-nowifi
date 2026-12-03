@@ -369,3 +369,32 @@ fi
 
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
+
+# Seed the Linux 6.18 ARM PMU defaults explicitly for this IPQ60xx target.
+# The source branch aborts builds when new Kconfig symbols remain unset.
+if package_enabled daed; then
+  python3 - <<'PY'
+from pathlib import Path
+
+path = Path("target/linux/qualcommax/ipq60xx/config-default")
+source = path.read_text()
+settings = [
+    "# CONFIG_ARM_CCI_PMU is not set",
+    "# CONFIG_ARM_CCN is not set",
+    "# CONFIG_ARM_CMN is not set",
+    "# CONFIG_ARM_NI is not set",
+    "CONFIG_ARM_PMU=y",
+    "# CONFIG_ARM_SMMU_V3_PMU is not set",
+    "# CONFIG_ARM_DSU_PMU is not set",
+    "# CONFIG_ARM_SPE_PMU is not set",
+    "CONFIG_ARM64_BRBE=y",
+]
+for line in settings:
+    symbol = line.split("CONFIG_", 1)[1].split()[0].split("=", 1)[0]
+    if not any(row.startswith(f"CONFIG_{symbol}=") or row == f"# CONFIG_{symbol} is not set"
+               for row in source.splitlines()):
+        source += ("" if source.endswith("\n") else "\n") + line + "\n"
+path.write_text(source)
+print("Added explicit Linux 6.18 ARM Kconfig defaults for IPQ60xx")
+PY
+fi
