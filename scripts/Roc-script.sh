@@ -336,5 +336,32 @@ fi
 # 清理 PassWall 的 chnlist 规则文件
 # echo "baidu.com"  > package/luci-app-passwall/luci-app-passwall/root/usr/share/passwall/rules/chnlist
 
+# DAED/dae packages with the matching BTF-enabled kernel
+if package_enabled daed luci-app-daede; then
+  git_sparse_clone main https://github.com/kenzok8/openwrt-daede dae daed luci-app-daede
+fi
+
+if package_enabled dae daed; then
+  python3 - <<'PY'
+from pathlib import Path
+
+path = Path("target/linux/qualcommax/image/ipq60xx.mk")
+source = path.read_text()
+start_marker = "define Device/jdcloud_re-ss-01\n"
+start = source.find(start_marker)
+if start < 0:
+    raise SystemExit("Arthur RE-SS-01 image definition not found")
+end = source.find("endef", start)
+if end < 0:
+    raise SystemExit("Arthur RE-SS-01 image definition end not found")
+block = source[start:end]
+if block.count("KERNEL_SIZE := 6144k") != 1:
+    raise SystemExit("expected exactly one 6MiB Arthur kernel slot")
+source = source[:start] + block.replace("KERNEL_SIZE := 6144k", "KERNEL_SIZE := 12288k") + source[end:]
+path.write_text(source)
+print("Arthur RE-SS-01 kernel image padded to 12MiB for built-in BTF")
+PY
+fi
+
 ./scripts/feeds update -i -a
 ./scripts/feeds install -a
