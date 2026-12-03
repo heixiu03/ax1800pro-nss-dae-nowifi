@@ -1,10 +1,8 @@
-name: JDCloud-NoWiFi-ImmortalWrt
+name: Arthur-512M-NOWIFI-DAED
 
 on:
   workflow_dispatch:
   workflow_call:
-  # schedule:
-  #   - cron: "0 18 * * *"
 
 permissions:
   contents: read
@@ -19,11 +17,11 @@ jobs:
     with:
       repo_url: https://github.com/laipeng668/immortalwrt.git
       repo_branch: openwrt-25.12
-      config_file: configs/JDCloud.NoWiFi.config
-      firmware_tag: JDCloud
+      config_file: configs/Arthur.512M.NoWiFi.DAE.config
+      firmware_tag: Arthur-512M-NOWIFI-DAED
       kernel_file: kernel-6.18
-      artifact_prefix: Arthur.Athena.Taiyi.NoWiFi
+      artifact_prefix: Arthur.RE-SS-01.512M.NOWIFI.DAED
       manifest_file: immortalwrt-qualcommax-ipq60xx.manifest
       rename_qualcommax_to_nowifi: true
       release_summary: >-
-        这是开启全功能NSS的6.18内核固件，默认主题为Aurora；该固件在ImmortalWrt的基础上，添加了额外的软件包cpufreq、ddns、upnp、wol、samba4、vlmcsd、aria2、autoreboot、uhttpd、frps、frpc、diskman、hd-idle、acme、openlist2、wireguard、watchcat、3cat、passwall、gecoosac，并添加了若干工具，具体详见JDCloud.config(NoWiFi.config)和General.config。
+        JDCloud Arthur AX1800 Pro RE-SS-01 专用 512MB NOWIFI 固件；启用 NSS 12.5 有线硬件加速，DAED 后端与 LuCI daede 管理页，支持 PPPoE 拨号，并包含 zram/LZ4、irqbalance、Aurora 主题及常用路由功能。DAED 需要内核 BTF，本镜像按 12MiB HLOS 内核分区生成；仅在设备 GPT/HLOS 分区已匹配 12MiB 时刷入，原 6MiB 分区不要刷。默认 LAN 地址 192.168.2.1。
