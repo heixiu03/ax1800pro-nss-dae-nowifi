@@ -1,0 +1,27 @@
+name: Arthur-512M-NOWIFI-DAED-LiBwrt
+
+on:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  Build:
+    uses: ./.github/workflows/Build-OpenWrt.yml
+    permissions:
+      contents: write
+      actions: write
+    with:
+      repo_url: https://github.com/LiBwrt/LibWrt.git
+      repo_branch: 25.12-nss
+      config_file: configs/Arthur.512M.NoWiFi.DAED.LiBwrt.config
+      firmware_tag: Arthur-512M-NOWIFI-DAED-LiBwrt
+      kernel_file: kernel-6.12
+      artifact_prefix: Arthur.RE-SS-01.512M.NOWIFI.DAED.LiBwrt
+      manifest_file: libwrt-qualcommax-ipq60xx.manifest
+      rename_qualcommax_to_nowifi: true
+      release_summary: >-
+        JDCloud Arthur AX1800 Pro RE-SS-01, 512MB RAM, wired-only LiBwrt 25.12-nss firmware with kernel 6.12 and NSS acceleration. Includes DAED with LuCI daede (eBPF/BTF/XDP support), PPPoE dial-up and the existing General.config utilities. Wi-Fi drivers, OpenClash and PassWall are omitted.
